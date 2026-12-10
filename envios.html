@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envíos - Urban Street</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background-color: #eeeeee;
+            color: #111111;
+            padding: 30px;
+        }
+
+        .encabezado {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .encabezado h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            letter-spacing: 4px;
+        }
+
+        .encabezado p {
+            font-size: 13px;
+            color: #555555;
+            margin-top: 5px;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: auto;
+            background-color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+        }
+
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 25px 5px;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        .opcion:last-child {
+            border-bottom: none;
+        }
+
+        .icono {
+            width: 65px;
+            min-width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .informacion h2 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            letter-spacing: 1px;
+        }
+
+        .informacion p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #444444;
+        }
+
+        .nota {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #222222;
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .nota h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 23px;
+            letter-spacing: 2px;
+            margin-bottom: 7px;
+        }
+
+        .nota p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .boton {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 11px 22px;
+            background-color: white;
+            color: #111111;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background-color: #cccccc;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .contenedor {
+                padding: 5px 15px;
+            }
+
+            .opcion {
+                gap: 12px;
+                padding: 20px 0;
+            }
+
+            .icono {
+                width: 48px;
+                min-width: 48px;
+                height: 48px;
+            }
+
+            .informacion h2 {
+                font-size: 14px;
+            }
+
+            .informacion p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h1>FORMAS DE ENTREGA</h1>
+        <p>Elige cómo recibir tu pedido y disfruta de tu estilo.</p>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="opcion">
+            <img class="icono"
+                 src="imagenes/recojo.png"
+                 alt="Icono de punto de encuentro">
+
+            <div class="informacion">
+                <h2>RECOJO EN PUNTO ACORDADO</h2>
+                <p>
+                    Puedes recoger tu pedido personalmente en un
+                    punto de encuentro previamente coordinado con
+                    nuestro equipo. Confirmaremos contigo el lugar
+                    y horario de entrega.
+                </p>
+            </div>
+        </section>
+
+        <section class="opcion">
+            <img class="icono"
+                 src="imagenes/paqueteria.png"
+                 alt="Icono de servicio de paquetería">
+
+            <div class="informacion">
+                <h2>ENTREGAS EN PAQUETERÍA</h2>
+                <p>
+                    Coordinamos la entrega de tu pedido mediante
+                    servicios de paquetería. Nos pondremos en
+                    contacto contigo para confirmar los detalles
+                    y las condiciones de entrega.
+                </p>
+            </div>
+        </section>
+
+        <section class="opcion">
+            <img class="icono"
+                 src="imagenes/encomienda.png"
+                 alt="Icono de encomienda">
+
+            <div class="informacion">
+                <h2>ENVÍOS AL INTERIOR DEL PAÍS</h2>
+                <p>
+                    Realizamos envíos a los diferentes departamentos
+                    de Bolivia mediante encomienda por pagar.
+                    El despacho se efectuará una vez confirmado
+                    el pago total del pedido.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <section class="nota">
+        <h3>¿NECESITAS COORDINAR TU ENTREGA?</h3>
+
+        <p>
+            Escríbenos para consultar sobre los métodos de entrega
+            y coordinar el envío de tu pedido.
+        </p>
+
+        <a class="boton"
+           href="https://wa.me/59175803203"
+           target="_blank"
+           rel="noopener noreferrer">
+            CONSULTAR POR WHATSAPP
+        </a>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contacto - Urban Street</title>
+
+    <!-- Tipografia -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #eeeeee;
+            color: #111111;
+            font-family: Arial, sans-serif;
+            padding: 35px;
+        }
+
+        /* TITULO PRINCIPAL */
+        .titulo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .titulo h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 45px;
+            letter-spacing: 4px;
+        }
+
+        .titulo p {
+            font-size: 13px;
+            color: #666666;
+            letter-spacing: 2px;
+        }
+
+        /* DISTRIBUCION GENERAL */
+        .contenedor {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1000px;
+            margin: auto;
+            flex-wrap: wrap;
+        }
+
+        /* FORMULARIO */
+        .formulario {
+            background-color: #111111;
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .formulario h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .formulario label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .formulario input,
+        .formulario textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 4px;
+            background-color: #eeeeee;
+            font-family: Arial, sans-serif;
+        }
+
+        .formulario textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* BOTON */
+        .enviar {
+            width: 100%;
+            padding: 13px;
+            background-color: white;
+            color: black;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .enviar:hover {
+            background-color: #888888;
+            color: white;
+        }
+
+        /* REDES SOCIALES */
+        .redes {
+            flex: 1;
+            min-width: 260px;
+            padding: 25px;
+            background-color: white;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+        }
+
+        .redes h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .redes p {
+            font-size: 14px;
+            color: #555555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .redes a {
+            display: block;
+            padding: 13px;
+            margin-bottom: 12px;
+            background-color: #111111;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .redes a:hover {
+            background-color: #555555;
+        }
+
+        .whatsapp {
+            background-color: #287b43 !important;
+        }
+
+        .whatsapp:hover {
+            background-color: #185c30 !important;
+        }
+
+        /* PIE DE PAGINA */
+        .pie {
+            text-align: center;
+            margin-top: 30px;
+            color: #777777;
+            font-size: 12px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- TITULO -->
+    <div class="titulo">
+
+        <h1>CONTÁCTANOS</h1>
+
+        <p>ESTAMOS PARA AYUDARTE</p>
+
+    </div>
+
+
+    <div class="contenedor">
+
+        <!-- FORMULARIO DE CONTACTO -->
+        <div class="formulario">
+
+            <h2>ENVÍANOS UN MENSAJE</h2>
+
+            <form id="formContacto">
+
+                <label>Nombre completo</label>
+
+                <input type="text"
+                       id="nombre"
+                       placeholder="Tu nombre"
+                       required>
+
+                <label>Correo electrónico</label>
+
+                <input type="email"
+                       id="correo"
+                       placeholder="ejemplo@gmail.com"
+                       required>
+
+                <label>Mensaje</label>
+
+                <textarea id="mensaje"
+                          placeholder="Escribe tu consulta..."
+                          required></textarea>
+
+                <button type="submit" class="enviar">
+                    ENVIAR MENSAJE
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- REDES SOCIALES -->
+        <div class="redes">
+
+            <h2>NUESTRAS REDES</h2>
+
+            <p>
+                Síguenos en nuestras redes sociales
+                para conocer nuevos diseños,
+                promociones y colecciones.
+            </p>
+
+            <a href="https://www.instagram.com/urbanpulse/"
+               target="_blank">
+                INSTAGRAM
+            </a>
+
+            <a href="https://www.facebook.com/urbanpulse/"
+               target="_blank">
+                FACEBOOK
+            </a>
+
+            <a href="https://www.tiktok.com/@urbanpulse..store"
+               target="_blank">
+                TIKTOK
+            </a>
+
+            <a href="https://wa.me/59175803203"
+               target="_blank"
+               class="whatsapp">
+                WHATSAPP: +591 75803203
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- PIE DE PAGINA -->
+    <div class="pie">
+
+        © 2026 URBAN PULSE | TU ESTILO, TU RITMO, TU PULSO
+
+    </div>
+
+
+    <!-- ENVIO DEL FORMULARIO A WHATSAPP -->
+    <script>
+
+        document.getElementById("formContacto")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let nombre = document.getElementById("nombre").value;
+
+            let correo = document.getElementById("correo").value;
+
+            let mensaje = document.getElementById("mensaje").value;
+
+            let texto = "Hola, soy " + nombre +
+                        "\nCorreo: " + correo +
+                        "\nMensaje: " + mensaje;
+
+            let telefono = "59175803203";
+
+            let enlace = "https://wa.me/" + telefono +
+                         "?text=" + encodeURIComponent(texto);
+
+            window.open(enlace, "_blank");
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Urban Pulse</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background-color: #eeeeee;
+            color: #111111;
+        }
+
+        /* PRESENTACIÓN PRINCIPAL */
+
+        .portada {
+            min-height: 330px;
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.75),
+                    rgba(0,0,0,0.75)
+                ),
+                url('portada.jpeg');
+
+            background-color: #171717;
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+            padding: 35px 20px;
+        }
+
+        .portada h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 58px;
+            letter-spacing: 5px;
+            line-height: 1.1;
+        }
+
+        .portada p {
+            font-size: 13px;
+            margin-top: 12px;
+            color: #dddddd;
+            max-width: 550px;
+            line-height: 1.7;
+        }
+
+        .boton {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 25px;
+            background-color: white;
+            color: #111111;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background-color: #cccccc;
+            transform: translateY(-3px);
+        }
+
+        /* CATEGORÍAS */
+
+        .categorias {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .titulo-seccion h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 35px;
+            letter-spacing: 3px;
+        }
+
+        .titulo-seccion p {
+            font-size: 12px;
+            color: #666666;
+            margin-top: 5px;
+        }
+
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .producto {
+            min-height: 240px;
+            background-color: #222222;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            border-radius: 5px;
+        }
+
+        .producto.oversize {
+            background-image:
+                linear-gradient(
+                    transparent,
+                    rgba(0,0,0,0.9)
+                ),
+                url('imagenes/oversize.jpeg');
+        }
+
+        .producto.boxy {
+            background-image:
+                linear-gradient(
+                    transparent,
+                    rgba(0,0,0,0.9)
+                ),
+                url('imagenes/boxy.jpeg');
+        }
+
+        .producto-info {
+            padding: 22px;
+            color: white;
+            width: 100%;
+        }
+
+        .producto-info h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        .producto-info p {
+            font-size: 11px;
+            color: #dddddd;
+            margin: 5px 0 14px;
+        }
+
+        .producto-info a {
+            display: inline-block;
+            color: #111111;
+            background-color: white;
+            text-decoration: none;
+            padding: 9px 16px;
+            font-size: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .producto-info a:hover {
+            background-color: #cccccc;
+        }
+
+        /* VENTAJAS */
+
+        .ventajas {
+            background-color: white;
+            padding: 30px 20px;
+            margin-top: 35px;
+        }
+
+        .ventajas-contenido {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .ventaja h3 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .ventaja p {
+            font-size: 11px;
+            color: #666666;
+            line-height: 1.6;
+        }
+
+        .ventaja .simbolo {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        /* CONTACTO */
+
+        .contacto {
+            background-color: #222222;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .contacto h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+        }
+
+        .contacto p {
+            font-size: 12px;
+            color: #cccccc;
+            margin-top: 8px;
+        }
+
+        .contacto .boton {
+            margin-top: 18px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            background-color: #111111;
+            color: #aaaaaa;
+            text-align: center;
+            padding: 15px;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+        @media (max-width: 600px) {
+
+            .portada {
+                min-height: 280px;
+            }
+
+            .portada h1 {
+                font-size: 42px;
+            }
+
+            .catalogo {
+                grid-template-columns: 1fr;
+            }
+
+            .producto {
+                min-height: 210px;
+            }
+
+            .ventajas-contenido {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PRESENTACIÓN PRINCIPAL -->
+
+    <header class="portada">
+
+        <h1>VISTE TU ESTILO.<br>MARCA TU IDENTIDAD.</h1>
+
+        <p>
+            Descubre nuestra colección de poleras urbanas.
+            Encuentra el estilo que va contigo en URBAN PULSE.
+        </p>
+
+        <a href="oversize.html" class="boton">
+            EXPLORAR CATÁLOGO
+        </a>
+
+    </header>
+
+
+    <!-- CATEGORÍAS DESTACADAS -->
+
+    <section class="categorias">
+
+        <div class="titulo-seccion">
+            <h2>NUESTRAS CATEGORÍAS</h2>
+
+            <p>
+                Encuentra tu próximo estilo favorito.
+            </p>
+        </div>
+
+        <div class="catalogo">
+
+            <article class="producto oversize">
+
+                <div class="producto-info">
+
+                    <h3>POLERAS OVERSIZE</h3>
+
+                    <p>
+                        Comodidad, amplitud y actitud urbana.
+                    </p>
+
+                    <a href="oversize.html">
+                        VER MODELOS
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="producto boxy">
+
+                <div class="producto-info">
+
+                    <h3>POLERAS BOXY FIT</h3>
+
+                    <p>
+                        Un corte moderno para destacar tu estilo.
+                    </p>
+
+                    <a href="boxy.html">
+                        VER MODELOS
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- VENTAJAS DE LA TIENDA -->
+
+    <section class="ventajas">
+
+        <div class="ventajas-contenido">
+
+            <article class="ventaja">
+
+                <div class="simbolo">🛍️</div>
+
+                <h3>COMPRA ONLINE</h3>
+
+                <p>
+                    Explora nuestro catálogo y elige
+                    las poleras que más te gusten.
+                </p>
+
+            </article>
+
+
+            <article class="ventaja">
+
+                <div class="simbolo">📦</div>
+
+                <h3>OPCIONES DE ENTREGA</h3>
+
+                <p>
+                    Contamos con puntos de encuentro,
+                    paquetería y envíos al interior.
+                </p>
+
+            </article>
+
+
+            <article class="ventaja">
+
+                <div class="simbolo">💬</div>
+
+                <h3>ATENCIÓN AL CLIENTE</h3>
+
+                <p>
+                    Contáctanos para consultar sobre
+                    nuestros productos y pedidos.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACTO -->
+
+    <section class="contacto">
+
+        <h2>¿LISTO PARA RENOVAR TU ESTILO?</h2>
+
+        <p>
+            Explora nuestro catálogo y encuentra tu próxima polera.
+        </p>
+
+        <a
+            href="https://wa.me/59175803203"
+            class="boton"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            CONTACTAR POR WHATSAPP
+
+        </a>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        © 2026 URBAN PULSE | TU ESTILO, TU RITMO, TU PULSO
+
+    </footer>
+
+</body>
+</html>

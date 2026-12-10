@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu de Navegacion</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #111111;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* CONTENEDOR DEL MENU */
+        .menu {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #111111;
+            padding: 15px 10px;
+            transition: 0.3s;
+        }
+
+        /* ENCABEZADO */
+        .encabezado {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding: 5px;
+        }
+
+        .encabezado h2 {
+            font-size: 20px;
+            letter-spacing: 3px;
+        }
+
+        /* BOTON CONTRAER */
+        .boton {
+            background-color: #333333;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+
+        .boton:hover {
+            background-color: #555555;
+        }
+
+        /* OPCIONES DEL MENU */
+        .navegacion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .navegacion a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 15px 5px;
+            color: white;
+            text-decoration: none;
+            background-color: #222222;
+            border-radius: 5px;
+            font-size: 12px;
+            transition: 0.3s;
+            white-space: normal;
+        }
+
+        .navegacion a:hover {
+            background-color: white;
+            color: black;
+            transform: translateX(-3px);
+        }
+
+        /* ICONOS */
+        .icono {
+            min-width: 25px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        /* MENU CONTRAIDO */
+        .menu.contraido .texto {
+            display: none;
+        }
+
+        .menu.contraido .encabezado h2 {
+            display: none;
+        }
+
+        .menu.contraido .encabezado {
+            justify-content: center;
+        }
+
+        .menu.contraido .navegacion a {
+            justify-content: center;
+            padding: 13px 5px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="menu" id="menu">
+
+        <!-- ENCABEZADO -->
+        <div class="encabezado">
+
+            <h2 class="texto">MENU</h2>
+
+            <button class="boton" onclick="contraerMenu()"
+                    id="boton">
+                ☰
+            </button>
+
+        </div>
+
+        <!-- OPCIONES DE NAVEGACION -->
+        <nav class="navegacion">
+
+            <a href="inicio.html" target="frame2">
+                <span class="icono">⌂</span>
+                <span class="texto">Inicio</span>
+            </a>
+
+            <a href="oversize.html" target="frame2">
+                <span class="icono">▣</span>
+                <span class="texto">Poleras Oversize</span>
+            </a>
+
+            <a href="boxy.html" target="frame2">
+                <span class="icono">◈</span>
+                <span class="texto">Poleras Boxy Fit</span>
+            </a>
+
+            <a href="envios.html" target="frame2">
+                <span class="icono">➤</span>
+                <span class="texto">Envíos</span>
+            </a>
+
+            <a href="contacto.html" target="frame2">
+                <span class="icono">✉</span>
+                <span class="texto">Contacto</span>
+            </a>
+
+        </nav>
+
+    </div>
+
+    <!-- FUNCION PARA CONTRAER EL MENU -->
+    <script>
+
+        function contraerMenu() {
+
+            let menu = document.getElementById("menu");
+
+            menu.classList.toggle("contraido");
+
+        }
+
+    </script>
+
+</body>
+</html>

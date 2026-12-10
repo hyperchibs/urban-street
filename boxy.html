@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Poleras Boxy Fit | URBAN PULSE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f2f2f2;
+            color: #222;
+            padding: 25px;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .descripcion {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* CATÁLOGO */
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* TARJETAS */
+        .producto {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .producto h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 27px;
+            letter-spacing: 1px;
+        }
+
+        .numero {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        /* FOTOGRAFÍAS */
+        .fotografias {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .fotografia {
+            text-align: center;
+        }
+
+        .fotografia img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: #eee;
+            border-radius: 4px;
+            cursor: zoom-in;
+            transition: transform 0.2s;
+        }
+
+        .fotografia img:hover {
+            transform: scale(1.03);
+        }
+
+        .fotografia p {
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 7px;
+        }
+
+        .indicacion {
+            font-size: 11px;
+            color: #777;
+            margin: 10px 0;
+        }
+
+        /* PRECIO */
+        .precio {
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        /* SELECTORES */
+        .opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .opciones label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .opciones select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* MUESTRAS DE COLORES */
+        .muestras {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 8px 0 12px;
+        }
+
+        .muestra {
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            border: 2px solid #bbb;
+            cursor: pointer;
+            padding: 0;
+            outline: none;
+        }
+
+        .muestra.seleccionado {
+            outline: 2px solid #222;
+            outline-offset: 3px;
+        }
+
+        .sin-colores {
+            color: #a33;
+            font-size: 12px;
+            margin: 5px 0 12px;
+        }
+
+        /* BOTÓN WHATSAPP */
+        .btn-consultar {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+        }
+
+        .btn-consultar:hover {
+            background: #444;
+        }
+
+        /* VISUALIZADOR */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0,0,0,0.94);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.visible {
+            display: flex;
+        }
+
+        .visor {
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+            color: white;
+        }
+
+        .visor h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .visor img {
+            width: 100%;
+            max-height: 65vh;
+            object-fit: contain;
+            background: #eee;
+            border-radius: 5px;
+        }
+
+        .cerrar {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        .controles {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .controles button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .controles .activo {
+            background: white;
+            color: black;
+        }
+
+        .controles button:not(.activo) {
+            background: #444;
+            color: white;
+        }
+
+        .flechas {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .flechas button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 750px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .catalogo {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 35px;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .fotografias {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>POLERAS BOXY FIT</h1>
+
+    <p class="descripcion">
+        Descubre nuestros modelos Boxy Fit.
+        Selecciona tu color y talla.
+    </p>
+
+    <!-- AQUÍ SE GENERAN AUTOMÁTICAMENTE LOS PRODUCTOS -->
+    <section class="catalogo" id="catalogo"></section>
+
+
+    <!-- VISUALIZADOR DE FOTOGRAFÍAS -->
+    <div class="modal"
+         id="modalVisor"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Visualizador del producto"
+         onclick="cerrarSiFondo(event)">
+
+        <button type="button" class="cerrar"
+                onclick="cerrarVisor()">
+            &times;
+        </button>
+
+        <div class="visor">
+
+            <h2 id="nombreVisor">PRODUCTO</h2>
+
+            <img id="imagenVisor" src=""
+                 alt="Fotografía ampliada del producto">
+
+            <div class="controles">
+
+                <button type="button" id="btnFrente"
+                        onclick="cambiarVista(0)">
+                    FRENTE
+                </button>
+
+                <button type="button" id="btnAtras"
+                        onclick="cambiarVista(1)">
+                    ATRÁS
+                </button>
+
+            </div>
+
+            <div class="flechas">
+
+                <button type="button"
+                        onclick="cambiarVista(0)">
+                    &#10094;
+                </button>
+
+                <button type="button"
+                        onclick="cambiarVista(1)">
+                    &#10095;
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <script>
+
+    /* =========================================
+       1. CONFIGURACIÓN DE WHATSAPP
+       ========================================= */
+
+    // REEMPLAZAR POR EL NÚMERO REAL.
+    // Código de país incluido, sin + ni espacios.
+    const telefono = "59175803203";
+
+
+    /* =========================================
+       2. CONFIGURACIÓN DE PRODUCTOS
+       =========================================
+
+       AQUÍ PUEDES MODIFICAR:
+
+       - Nombre de cada modelo.
+       - Precio.
+       - Colores disponibles.
+       - Tallas disponibles.
+
+       PARA QUITAR UN COLOR:
+       Elimina su línea dentro de colores.
+
+       SI NO HAY NINGÚN COLOR:
+       Escribe colores: []
+
+       Los nombres de las fotografías se forman
+       automáticamente con el modelo y el color.
+    */
+
+    const productos = [
+
+        /* MODELO 1: BASEBALL */
+        {
+            nombre: "BOXY BASEBALL",
+            codigo: "baseball",
+            precio: "180",
+
+            colores: [
+                { nombre: "Rojo", codigo: "rojo", muestra: "#d62828" },
+                { nombre: "Amarillo", codigo: "amarillo", muestra: "#f2cc19" }
+            ],
+
+            tallas: ["S", "M", "L", "XL"]
+        },
+
+
+        /* MODELO 2: BASKETBALL */
+        {
+            nombre: "BOXY BASKETBALL",
+            codigo: "basketball",
+            precio: "180",
+
+            colores: [
+                { nombre: "Morado", codigo: "morado", muestra: "#7139a5" },
+                { nombre: "Rojo", codigo: "rojo", muestra: "#d62828" },
+            ],
+
+            tallas: ["S", "M", "L", "XL"]
+        },
+
+
+        /* MODELO 3: ESTATUA DE LA LIBERTAD */
+        {
+            nombre: "BOXY LIBERTY",
+            codigo: "liberty",
+            precio: "180",
+
+            colores: [
+                { nombre: "Rojo", codigo: "rojo", muestra: "#d62828" }
+            ],
+
+            tallas: ["S", "M", "L", "XL"]
+        },
+
+
+        /* MODELO 4: ESTATUA DE LA LIBERTAD + CRISTO */
+        {
+            nombre: "BOXY LIBERTY & CHRIST",
+            codigo: "liberty-christ",
+            precio: "180",
+
+            colores: [
+                { nombre: "Morado", codigo: "morado", muestra: "#7139a5" },
+                { nombre: "Rojo", codigo: "rojo", muestra: "#d62828" },
+                { nombre: "Amarillo", codigo: "amarillo", muestra: "#f2cc19" }
+            ],
+
+            tallas: ["S", "M", "L", "XL"]
+        }
+
+    ];
+
+
+    /* =========================================
+       3. GENERAR EL CATÁLOGO
+       ========================================= */
+
+    const catalogo = document.getElementById("catalogo");
+
+    productos.forEach((producto, indice) => {
+
+        const tarjeta = document.createElement("article");
+
+        tarjeta.className = "producto";
+
+        tarjeta.innerHTML = `
+
+            <h2>${producto.nombre}</h2>
+
+            <p class="numero">
+                MODELO BOXY FIT
+            </p>
+
+            <div class="fotografias">
+
+                <div class="fotografia">
+
+                    <img id="frente-${indice}"
+                         alt="${producto.nombre} vista frontal">
+
+                    <p>FRENTE</p>
+
+                </div>
+
+                <div class="fotografia">
+
+                    <img id="atras-${indice}"
+                         alt="${producto.nombre} vista posterior">
+
+                    <p>ATRÁS</p>
+
+                </div>
+
+            </div>
+
+            <p class="indicacion">
+                Haz clic en la imagen para ampliarla.
+            </p>
+
+            <p class="precio">
+                Bs. ${producto.precio}
+            </p>
+
+            <div class="opciones">
+
+                <label>Color disponible:</label>
+
+                <div class="muestras" id="muestras-${indice}"></div>
+
+                <p class="sin-colores"
+                   id="sin-colores-${indice}"
+                   style="display:none;">
+                   Actualmente no hay colores disponibles.
+                   Consulta por WhatsApp.
+                </p>
+
+                <label for="color-${indice}">
+                    Color seleccionado:
+                </label>
+
+                <select id="color-${indice}">
+                    <option value="">Seleccionar color</option>
+                </select>
+
+                <label for="talla-${indice}">
+                    Talla:
+                </label>
+
+                <select id="talla-${indice}">
+                    <option value="">Seleccionar talla</option>
+                </select>
+
+            </div>
+
+            <button class="btn-consultar"
+                    id="consultar-${indice}">
+                CONSULTAR POR WHATSAPP
+            </button>
+
+        `;
+
+        catalogo.appendChild(tarjeta);
+
+        configurarProducto(producto, indice);
+
+    });
+
+
+    /* =========================================
+       4. CONFIGURAR COLORES Y FOTOGRAFÍAS
+       ========================================= */
+
+    function configurarProducto(producto, indice) {
+
+        const selectorColor =
+            document.getElementById("color-" + indice);
+
+        const selectorTalla =
+            document.getElementById("talla-" + indice);
+
+        const muestras =
+            document.getElementById("muestras-" + indice);
+
+        const sinColores =
+            document.getElementById("sin-colores-" + indice);
+
+        const imagenFrente =
+            document.getElementById("frente-" + indice);
+
+        const imagenAtras =
+            document.getElementById("atras-" + indice);
+
+
+        // AGREGAR TALLAS DISPONIBLES
+        producto.tallas.forEach(talla => {
+
+            const opcion = document.createElement("option");
+
+            opcion.value = talla;
+            opcion.textContent = talla;
+
+            selectorTalla.appendChild(opcion);
+
+        });
+
+
+        // COMPROBAR SI HAY COLORES
+        if (producto.colores.length === 0) {
+
+            sinColores.style.display = "block";
+
+            selectorColor.disabled = true;
+
+            imagenFrente.style.display = "none";
+            imagenAtras.style.display = "none";
+
+            return;
+
+        }
+
+
+        // CREAR OPCIONES Y MUESTRAS DE COLORES
+        producto.colores.forEach(color => {
+
+            const opcion = document.createElement("option");
+
+            opcion.value = color.codigo;
+            opcion.textContent = color.nombre;
+
+            selectorColor.appendChild(opcion);
+
+
+            const boton = document.createElement("button");
+
+            boton.type = "button";
+            boton.className = "muestra";
+
+            boton.style.backgroundColor = color.muestra;
+
+            boton.title = color.nombre;
+            boton.setAttribute("aria-label", color.nombre);
+
+            boton.addEventListener("click", () => {
+
+                selectorColor.value = color.codigo;
+
+                actualizarColor(producto, indice);
+
+            });
+
+            muestras.appendChild(boton);
+
+        });
+
+
+        // CAMBIAR COLOR DESDE EL SELECTOR
+        selectorColor.addEventListener("change", () => {
+
+            actualizarColor(producto, indice);
+
+        });
+
+
+        // ABRIR VISUALIZADOR DESDE LA VISTA FRONTAL
+        imagenFrente.addEventListener("click", () => {
+
+            if (selectorColor.value !== "") {
+
+                abrirVisor(
+                    imagenFrente.src,
+                    imagenAtras.src,
+                    producto.nombre,
+                    0
+                );
+
+            }
+
+        });
+
+
+        // ABRIR VISUALIZADOR DESDE LA VISTA POSTERIOR
+        imagenAtras.addEventListener("click", () => {
+
+            if (selectorColor.value !== "") {
+
+                abrirVisor(
+                    imagenFrente.src,
+                    imagenAtras.src,
+                    producto.nombre,
+                    1
+                );
+
+            }
+
+        });
+
+
+        // BOTÓN WHATSAPP
+        document.getElementById("consultar-" + indice)
+            .addEventListener("click", () => {
+
+                consultar(producto, indice);
+
+            });
+
+
+        // SELECCIONAR EL PRIMER COLOR DISPONIBLE
+        selectorColor.value = producto.colores[0].codigo;
+
+        actualizarColor(producto, indice);
+
+    }
+
+
+    /* =========================================
+       5. ACTUALIZAR FOTOGRAFÍAS SEGÚN EL COLOR
+       ========================================= */
+
+    function actualizarColor(producto, indice) {
+
+        const selectorColor =
+            document.getElementById("color-" + indice);
+
+        const codigoColor = selectorColor.value;
+
+        const color = producto.colores.find(
+            c => c.codigo === codigoColor
+        );
+
+        const imagenFrente =
+            document.getElementById("frente-" + indice);
+
+        const imagenAtras =
+            document.getElementById("atras-" + indice);
+
+
+        // MARCAR LA MUESTRA DEL COLOR SELECCIONADO
+        const botones = document.querySelectorAll(
+            "#muestras-" + indice + " .muestra"
+        );
+
+        botones.forEach((boton, i) => {
+
+            boton.classList.toggle(
+                "seleccionado",
+                producto.colores[i].codigo === codigoColor
+            );
+
+        });
+
+
+        if (!color) {
+            return;
+        }
+
+
+        // CONSTRUIR LAS RUTAS DE LAS FOTOGRAFÍAS
+        const base = "imagenes/boxy-" +
+                     producto.codigo + "-" +
+                     color.codigo;
+
+        imagenFrente.src = base + "-frente.jpg";
+        imagenAtras.src = base + "-atras.jpg";
+
+    }
+
+
+    /* =========================================
+       6. CONSULTA POR WHATSAPP
+       ========================================= */
+
+    function consultar(producto, indice) {
+
+        const color =
+            document.getElementById("color-" + indice).value;
+
+        const talla =
+            document.getElementById("talla-" + indice).value;
+
+        if (producto.colores.length > 0 && color === "") {
+
+            alert("Selecciona un color disponible.");
+            return;
+
+        }
+
+        if (talla === "") {
+
+            alert("Selecciona una talla.");
+            return;
+
+        }
+
+        const colorSeleccionado = producto.colores.find(
+            c => c.codigo === color
+        );
+
+        const nombreColor = colorSeleccionado
+            ? colorSeleccionado.nombre
+            : "Consultar disponibilidad";
+
+        const mensaje =
+            "Hola, estoy interesado en este producto:\n\n" +
+            "Modelo: " + producto.nombre + "\n" +
+            "Precio: Bs. " + producto.precio + "\n" +
+            "Color: " + nombreColor + "\n" +
+            "Talla: " + talla;
+
+        const enlace =
+            "https://wa.me/" + telefono +
+            "?text=" + encodeURIComponent(mensaje);
+
+        window.open(enlace, "_blank");
+
+    }
+
+
+    /* =========================================
+       7. VISUALIZADOR DE FOTOGRAFÍAS
+       ========================================= */
+
+    let fotosProducto = [];
+    let vistaActual = 0;
+
+
+    function abrirVisor(frente, atras, nombre, vistaInicial = 0) {
+
+        fotosProducto = [frente, atras];
+
+        document.getElementById("nombreVisor").textContent = nombre;
+
+        document.getElementById("modalVisor")
+            .classList.add("visible");
+
+        document.body.style.overflow = "hidden";
+
+        cambiarVista(vistaInicial);
+
+    }
+
+
+    function cambiarVista(vista) {
+
+        vistaActual = vista;
+
+        document.getElementById("imagenVisor").src =
+            fotosProducto[vistaActual];
+
+        document.getElementById("btnFrente")
+            .classList.toggle("activo", vistaActual === 0);
+
+        document.getElementById("btnAtras")
+            .classList.toggle("activo", vistaActual === 1);
+
+    }
+
+
+    function cerrarVisor() {
+
+        document.getElementById("modalVisor")
+            .classList.remove("visible");
+
+        document.body.style.overflow = "";
+
+    }
+
+
+    function cerrarSiFondo(event) {
+
+        if (event.target.id === "modalVisor") {
+            cerrarVisor();
+        }
+
+    }
+
+
+    // ESC PARA CERRAR Y FLECHAS DEL TECLADO PARA CAMBIAR VISTA
+    document.addEventListener("keydown", function(event) {
+
+        const modal = document.getElementById("modalVisor");
+
+        if (!modal.classList.contains("visible")) {
+            return;
+        }
+
+        if (event.key === "Escape") {
+            cerrarVisor();
+        }
+
+        if (event.key === "ArrowRight") {
+            cambiarVista(1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            cambiarVista(0);
+        }
+
+    });
+
+    </script>
+
+</body>
+</html>
